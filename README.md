@@ -4,6 +4,10 @@ ARPG isométrico de fútbol e infierno, para un jugador, en el navegador. El pre
 
 Nace de [Picado Eterno](https://github.com/vilysoft/picado-eterno): comparte el 10, los sonidos y varias técnicas, pero acá los ataques los ejecutás vos y los rivales de cada nivel están contados.
 
+<p align="center"><a href="https://vilysoft.github.io/descenso-eterno/"><img src="jugar.svg" alt="Jugar ahora" width="280"></a></p>
+
+Funciona en compu y en celular, sin descargar nada.
+
 ## Cómo se juega
 
 | | Compu | Celular |

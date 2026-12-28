@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="68" viewBox="0 0 280 68" role="img" aria-label="Jugar ahora">
+  <rect x="1.5" y="1.5" width="277" height="65" rx="8" fill="#ff5a2a" stroke="#ffb38a" stroke-width="3"/>
+  <circle cx="42" cy="34" r="17" fill="#fbfbf7" stroke="#1c0508" stroke-width="2.5"/>
+  <path d="M42 25.5l8.1 5.9-3.1 9.5H37l-3.1-9.5z" fill="#1c0508"/>
+  <path d="M42 25.5V17M50.1 31.4l8-2.6M47 40.9l5 6.900M37 40.9l-5 6.900M33.900 31.400l-8-2.600" stroke="#1c0508" stroke-width="2.200"/>
+  <text x="74" y="44" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-size="30" font-weight="700" fill="#1c0508" textLength="180" lengthAdjust="spacingAndGlyphs">Jugar ahora</text>
+</svg>
