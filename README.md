@@ -36,6 +36,7 @@ El juego es un solo archivo, `index.html`, sin dependencias (solo carga dos tipo
 
 - `src/pagina.html`: estructura y estilos.
 - `src/juego.js`: datos, generación de mapas, combate y rivales.
+- `src/escenarios.js`: aspecto de cada categoría (pisos, paredes, techos, arcos y objetos).
 - `src/dibujo.js`: dibujo, menús e interfaz.
 
 Editá en `src/` y corré `./armar.sh`; no edites `index.html` a mano. Abriendo `index.html#prueba` queda disponible `window.__d` para probar desde la consola.

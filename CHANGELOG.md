@@ -2,6 +2,17 @@
 
 Todos los cambios de Descenso Eterno, de la versión más nueva a la más vieja.
 
+## 0.7 · 1 ene 2027
+
+- **Escenarios:** Cada categoría se ve más pobre que la anterior: de césped cuidado y pared pintada en Primera a potreros de tierra, alambrado roto y casillas de chapa oxidada en La D.
+- **Escenarios:** Las líneas de cal, los arcos y las redes se van gastando. Hay objetos propios de cada categoría contra las paredes.
+- **Subsuelo:** Tiene aspecto y nombres de nivel propios, en vez de volver al estadio de Primera.
+
+## 0.6 · 30 dic 2026
+
+- **Equipo:** La Pelota de tiento ahora se llama Pelota tentadora.
+- **Equipo:** Los Botines de tapones ahora son Botines con tapones, y los Botines de brasa, Botines de carbón.
+
 ## 0.5 · 28 dic 2026
 
 - **Niveles:** En Primera, los cuatro grupos más cercanos al inicio son más chicos y crecen a medida que avanzás. Los dos primeros no traen élites.

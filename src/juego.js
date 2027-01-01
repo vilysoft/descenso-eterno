@@ -41,10 +41,10 @@ setInterval(() => { if (state !== 'play' || panel || muted || !AC) return; const
 
 // ---------- Datos ----------
 const ZONES = [
-  { cat: 'Primera División', name: 'El Estadio que se Hunde', floor: '#3a3638', alt: '#322e31', grass: ['#2d4a2c', '#274226'], wall: '#5a4a4c', trapo: ['#8fd0ff', '#f6f6f6'], glow: '#ff7a2e', dark: 'rgba(8,4,12,.86)', foes: ['def', 'def', 'ext', 'barra'], boss: 'capitan' },
-  { cat: 'La B', name: 'Los Vestuarios Oxidados', floor: '#2f4242', alt: '#293a3b', grass: ['#3c4a28', '#354223'], wall: '#4c5a55', trapo: ['#d1a13a', '#26323a'], glow: '#ffab3d', dark: 'rgba(3,9,12,.87)', foes: ['def', 'ext', 'arq', 'barra', 'cen'], boss: 'arbitro' },
-  { cat: 'La C', name: 'El Potrero de Ceniza', floor: '#4a2f2a', alt: '#412823', grass: ['#5a3a2a', '#503224'], wall: '#6b3b30', trapo: ['#c22b2b', '#f0d9b0'], glow: '#ff4a1e', dark: 'rgba(14,3,4,.85)', foes: ['def', 'ext', 'arq', 'ref', 'cen', 'barra'], boss: 'tecnico' },
-  { cat: 'La D', name: 'El Noveno Círculo Central', floor: '#33192c', alt: '#2b1425', grass: ['#4a1526', '#401020'], wall: '#5b2546', trapo: ['#e0b23c', '#5a0f1c'], glow: '#ff2e4e', dark: 'rgba(10,1,12,.86)', foes: ['ext', 'arq', 'ref', 'cen', 'cen', 'barra'], boss: 'presi' }];
+  { cat: 'Primera División', name: 'El Estadio que se Hunde', foes: ['def', 'def', 'ext', 'barra'], boss: 'capitan' },
+  { cat: 'La B', name: 'Los Vestuarios Oxidados', foes: ['def', 'ext', 'arq', 'barra', 'cen'], boss: 'arbitro' },
+  { cat: 'La C', name: 'El Potrero de Ceniza', foes: ['def', 'ext', 'arq', 'ref', 'cen', 'barra'], boss: 'tecnico' },
+  { cat: 'La D', name: 'El Noveno Círculo Central', foes: ['ext', 'arq', 'ref', 'cen', 'cen', 'barra'], boss: 'presi' }];
 const zoneOf = f => ZONES[(f - 1) % 4], catOf = f => f <= 4 ? zoneOf(f).cat : 'Subsuelo ' + (f - 4);
 const FOES = {
   def: { n: 'Defensor condenado', hp: 26, dmg: 9, sp: 2.3, xp: 6, s: 1, shirt: '#a3262a', shorts: '#e6d9cf' },
@@ -79,7 +79,7 @@ function choose(k) { H.sk.push(k); H.off = null; const i = H.bar.indexOf(null); 
 const SLOTS = {
   pelota: { n: 'Pelota', ic: SKILLS.pase.ic, b: [], imp: 'dmg' },
   camiseta: { n: 'Camiseta', ic: '<path d="M8 4L3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3c-1 3-7 3-8 0z"/>', b: ['Camiseta gastada', 'Camiseta suplente', 'Camiseta de ceniza', 'Camiseta maldita'], imp: 'life' },
-  botines: { n: 'Botines', ic: '<path d="M4 6v9h15c2 0 2-3 0-4l-7-3-2-3zM6 15v4M11 15v4M16 15v4"/>', b: ['Botines rotos', 'Botines de tapones', 'Botines de brasa', 'Botines de hueso'], imp: 'ms' },
+  botines: { n: 'Botines', ic: '<path d="M4 6v9h15c2 0 2-3 0-4l-7-3-2-3zM6 15v4M11 15v4M16 15v4"/>', b: ['Botines rotos', 'Botines con tapones', 'Botines de carbón', 'Botines de hueso'], imp: 'ms' },
   canilleras: { n: 'Canilleras', ic: '<path d="M7 3c3 2 7 2 10 0 1 7 0 13-3 18h-4C7 16 6 10 7 3zM9 9h6M10 14h4"/>', b: ['Canilleras de cartón', 'Canilleras de lata', 'Canilleras de hierro', 'Canilleras de obsidiana'], imp: 'arm' },
   cinta: { n: 'Cinta', ic: '<path d="M4 8c5-3 11-3 16 0v8c-5 3-11 3-16 0zM14 10c-4-2-4 6 0 4"/>', b: ['Cinta deshilachada', 'Cinta de capitán', 'Cinta de luto', 'Cinta del condenado'], imp: 'mana' },
   cabala: { n: 'Cábala', ic: '<path d="M5 3l7 9 7-9M12 12a4 4 0 100 9 4 4 0 000-9z"/>', b: ['Estampita húmeda', 'Medallita del club', 'Herradura negra', 'Diente del Diablo'], imp: 'crit' } };
@@ -94,7 +94,7 @@ const AFF = {
 const BALLS = {
   trapo: { n: 'Pelota de trapo', d: 'Pareja: sale rápido y pega normal.', m: 1, rate: 1, c: '#f6f1e6' },
   pulpo: { n: 'Pelota Pulpo', d: 'De goma: rebota en 2 rivales más, pega 25% menos.', m: .75, rate: 1, bounce: 2, c: '#e0452f' },
-  tiento: { n: 'Pelota de tiento', d: 'De cuero duro: atraviesa a todos, sale 20% más lento.', m: 1, rate: .8, pierce: 1, c: '#a5672f' },
+  tiento: { n: 'Pelota tentadora', d: 'De cuero duro: atraviesa a todos, sale 20% más lento.', m: 1, rate: .8, pierce: 1, c: '#a5672f' },
   medicinal: { n: 'Pelota medicinal', d: 'Pesadísima: pega el doble y sacude alrededor, sale 45% más lento.', m: 2, rate: .55, blast: 1, c: '#5d4038' } };
 const UNIQ = {
   manchada: ['pelota', 'La Pelota Manchada', 'El Pase rebota en 2 rivales más.'], oro: ['pelota', 'El Gol de Oro', 'Tus críticos explotan y dañan alrededor.'], potrero: ['botines', 'Botines del Potrero', 'La Barrida deja un camino de fuego.'],
@@ -127,7 +127,8 @@ TEC.forEach((k, i) => { const x = i % 2 ? 75 : 25, y = floor(i / 2) * 49 + 43; T
 const KEY = 'descenso-eterno-1'; let H = null, S = null;
 const newHero = () => ({ lv: 1, xp: 0, gold: 0, floor: 1, best: 1, pts: 0, tree: { arq: 1 }, eq: {}, inv: [], kills: 0, sk: [], bar: [null, null, null], off: null });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} };
-function load() { try { const h = JSON.parse(localStorage.getItem(KEY)); if (h && h.lv) { if (!h.sk) { h.sk = h.lv < 3 ? [] : h.lv < 5 ? ['tiro', 'rondo'] : ['tiro', 'rondo', 'chilena']; h.bar = [0, 1, 2].map(i => h.sk[i] || null); } return Object.assign(newHero(), h); } } catch (e) {} return null; }
+function load() { try { const h = JSON.parse(localStorage.getItem(KEY)); if (h && h.lv) { if (!h.sk) { h.sk = h.lv < 3 ? [] : h.lv < 5 ? ['tiro', 'rondo'] : ['tiro', 'rondo', 'chilena']; h.bar = [0, 1, 2].map(i => h.sk[i] || null); } for (const it of [...Object.values(h.eq || {}), ...(h.inv || []), ...(h.shop || [])]) if (it && it.name) it.name = it.name.replace('Pelota de tiento', 'Pelota tentadora').replace('Botines de tapones', 'Botines con tapones').replace('Botines de brasa', 'Botines de carbón');   // nombres viejos en partidas guardadas
+    return Object.assign(newHero(), h); } } catch (e) {} return null; }
 const xpNeed = l => Math.round(52 * l ** 1.5);
 function rollVal(k, il) { const a = AFF[k]; return Math.round(rnd(a[1], a[2]) + a[3] * (il - 1) * rnd(.7, 1)); }
 function makeItem(il, boost = 1, minR = 0, slot) {
@@ -205,7 +206,7 @@ function spawn(type, x, y, o = {}) {
 }
 function byPath(s) { const D = new Int16Array(N * N).fill(-1), c = r => floor(r.cy) * N + floor(r.cx), q = [c(s)]; D[q[0]] = 0; for (let i = 0; i < q.length; i++) for (const d of [1, -1, N, -N]) { const n = q[i] + d; if (D[n] < 0 && G.m[n] && G.m[n] < 9) { D[n] = D[q[i]] + 1; q.push(n); } } return [...G.rooms].sort((a, b) => D[c(a)] - D[c(b)]); }
 function startFloor(f) {
-  H.floor = f; H.best = max(H.best, f); G = { floor: f, z: zoneOf(f), t: 0, foes: [], shots: [], bad: [], drops: [], fx: [], txt: [], haz: [], fires: [], later: [], chests: [], seen: new Uint8Array(N * N), flow: new Int16Array(N * N), ft: 0, boss: null, exit: null, orb: 0, orbA: 0, kills: 0, sum: 0 };
+  H.floor = f; H.best = max(H.best, f); G = { floor: f, z: zoneOf(f), wc: [], t: 0, foes: [], shots: [], bad: [], drops: [], fx: [], txt: [], haz: [], fires: [], later: [], chests: [], seen: new Uint8Array(N * N), flow: new Int16Array(N * N), ft: 0, boss: null, exit: null, orb: 0, orbA: 0, kills: 0, sum: 0 };
   genMap(); S = calc(); const s = G.st;
   G.p = { x: s.cx, y: s.cy, r: .3, hp: S.L, mp: S.M, fx: .7, fy: .7, ph: 0, cd: {}, atk: 0, inv: 0, dash: 0, dx: 0, dy: 0, buff: 0, bid: 3, bk: 0, hurt: 0, kick: 0, abu: 0 };
   // Primer nivel: los grupos más cercanos al inicio (por camino, no en línea recta) son más chicos y los dos primeros no traen élites
@@ -215,7 +216,7 @@ function startFloor(f) {
     for (let i = 0; i < n; i++) { const t = pickOf(G.z.foes), x = rnd(r.x + 1, r.x + r.w - 1), y = rnd(r.y + 1, r.y + r.h - 1); if (t === 'barra') { if (ez < 1) i += 2; for (let j = 0; j < 3; j++) spawn(t, clamp(x + rnd(-1, 1), r.x + 1, r.x + r.w - 1), clamp(y + rnd(-1, 1), r.y + 1, r.y + r.h - 1)); } else { spawn(t, x, y, { elite: el }); el = null; } }
     if (random() < .5) G.chests.push({ x: r.x + 1.5, y: r.y + 1.5 }); }
   G.boss = null; spawn(G.z.boss, G.B.cx, G.B.cy); G.total = G.foes.length; G.down = 0; G.near = near;
-  drawBar(); if (owes()) G.pickIn = 1.2; camX = px(s.cx, s.cy); camY = py(s.cx, s.cy); buildTiles(); state = 'play'; $('menu').hidden = true; $('hud').hidden = false; setPanel(null); banner(catOf(f), G.z.name); sfx('whistle'); save();
+  drawBar(); if (owes()) G.pickIn = 1.2; camX = px(s.cx, s.cy); camY = py(s.cx, s.cy); buildTiles(); state = 'play'; $('menu').hidden = true; $('hud').hidden = false; setPanel(null); banner(catOf(f), nameOf(f)); sfx('whistle'); save();
 }
 
 // ---------- Entrada ----------
@@ -302,7 +303,7 @@ function foeAI(e, dt) {
   if (e.slow > 0) e.slow -= dt; if (e.stun > 0) { e.stun -= dt; e.awake = true; return; }
   const cell = G.flow[floor(e.y) * N + floor(e.x)];
   if (!e.awake) { const R = G.B; if (F.boss ? p.x > R.x + 1 && p.x < R.x + R.w - 1 && p.y > R.y + 1 && p.y < R.y + R.h - 1 : d < 8.5 && cell >= 0 && cell < 13 && los(e.x, e.y, p.x, p.y)) { e.awake = true; for (const o of G.foes) if (!o.F.boss && hypot(o.x - e.x, o.y - e.y) < 5) o.awake = true; } else return; }
-  if (F.boss && G.boss !== e) { G.boss = e; sfx('boss'); banner(F.n, G.z.cat + ' · partido por el descenso'); e.cd = 1.4; }
+  if (F.boss && G.boss !== e) { G.boss = e; sfx('boss'); banner(F.n, catOf(G.floor) + ' · partido por el descenso'); e.cd = 1.4; }
   if (e.wind > 0) { e.wind -= dt; if (e.wind <= 0) { e.st = .16; if (e.type === 'arq') { badShot(e, atan2(dy, dx), 6.5, { fire: 1 }); sfx('kick'); } else if (e.type === 'ref') { for (let i = -1; i < 2; i++) badShot(e, atan2(dy, dx) + i * .3, 5.2, { card: 1 }); sfx('card'); } else if (d < 1.05 + e.r + .15) { hurt(e.dmg, e.x, e.y); if (e.elite === 'vamp') e.hp = min(e.mhp, e.hp + e.mhp * .1); } } return; }
   if (e.act) { const A = e.act; A.t -= dt; if (A.k === 'aim') { if (A.t <= 0) { e.act = { k: 'run', t: .62, dx: A.dx, dy: A.dy, h: 0 }; sfx('sweep'); } } else { const ok = go(e, A.dx * 11.5 * dt, A.dy * 11.5 * dt); if (d < e.r + .55 && !A.h) { A.h = 1; hurt(e.dmg * 1.3); } if (A.t <= 0 || !ok) { if (!ok) { shake = 9; sfx('boom'); e.st = .7; } e.act = null; } } return; }
   if (e.st > 0) { e.st -= dt; return; }
